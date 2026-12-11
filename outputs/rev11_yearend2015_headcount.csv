@@ -1,0 +1,7 @@
+year,band,location,n,turnover_below_location_pct,turnover_blank_pct,turnover_below_97pct,n_emp0,share_emp0,below_breakeven_emp0,n_emp1,share_emp1,below_breakeven_emp1,n_emp2+,share_emp2+,below_breakeven_emp2+,n_empno 2014 statement,share_empno 2014 statement,below_own_breakeven_pct,below_6_25_pct
+2014,5-0% below,404109,3575,98.6,0.0,61.9,,,,,,,,,,,,,
+2014,0-3% above,404109,2131,37.9,0.0,23.6,,,,,,,,,,,,,
+2014,3-10% above,404109,4705,20.6,0.0,16.5,,,,,,,,,,,,,
+2015,5-0% below,452450,3720,97.2,1.1,61.0,421.0,11.3,66.5,525.0,14.1,55.4,2515.0,67.6,56.4,259.0,7.0,57.5,51.8
+2015,0-3% above,452450,2614,33.9,0.7,20.8,363.0,13.9,77.1,413.0,15.8,68.8,1659.0,63.5,64.2,179.0,6.8,66.9,59.7
+2015,3-10% above,452450,4658,19.4,1.1,16.0,553.0,11.9,74.3,623.0,13.4,62.8,3165.0,67.9,61.9,317.0,6.8,63.6,57.8

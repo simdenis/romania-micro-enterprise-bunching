@@ -11,9 +11,9 @@ F. Fiscal magnitudes, 2023: micro tax paid vs 16% of reported pre-tax profit, by
 """
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "tax", "employees"]).drop_duplicates(["year", "cui"])
-reg = pd.read_parquet(f"{ROOT}/data/panel/regime_inferred.parquet")[["year", "cui", "regime"]]
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "tax", "employees"]).drop_duplicates(["year", "cui"])
+reg = pd.read_parquet(f"{ROOT}/data/regime_inferred.parquet")[["year", "cui", "regime"]]
 pp = pp.merge(reg, on=["year", "cui"], how="left"); pp["micro"] = pp.regime.isin(["micro", "micro_loss"]); pp["margin"] = (pp.pretax / pp.revenue).clip(-1, 1)
 N = {y: len(rev[y]) for y in rev}
 def controls_for(y, q): return [c for c in range(2014, 2026) if c != y and all(abs(n / value_at(c, q) - 1) > 0.25 for n in notches(c))]

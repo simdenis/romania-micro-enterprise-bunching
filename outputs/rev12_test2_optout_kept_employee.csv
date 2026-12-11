@@ -1,0 +1,13 @@
+sample,group,n,small_cell,in_registry_Aug 2023_pct,micro_Aug 2023_pct,micro_Aug 2023_se,profit_Aug 2023_pct,micro_Aug 2023_among_registered_pct,in_registry_Jun 2024_pct,micro_Jun 2024_pct,micro_Jun 2024_se,profit_Jun 2024_pct,micro_Jun 2024_among_registered_pct
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2024",high (>6.25%),133499,False,100.0,95.0,0.06,5.0,95.0,100.0,80.3,0.11,19.7,80.3
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2024",low positive (0-6.25%),38221,False,100.0,93.8,0.12,6.2,93.8,100.0,70.4,0.23,29.6,70.4
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2024",one-year loss (2023 only),12378,False,100.0,92.8,0.22,7.2,92.8,100.0,74.1,0.41,25.9,74.1
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2024",other loss pattern,24467,False,100.0,91.8,0.17,8.2,91.8,100.0,72.4,0.28,27.6,72.4
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2024",persistent loss (2022-2024),21245,False,100.0,90.2,0.2,9.8,90.2,100.0,71.8,0.31,28.2,71.8
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2024",all,229810,False,100.0,93.9,0.05,6.1,93.9,100.0,76.7,0.09,23.3,76.7
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2023 only","loss 2022, profit 2023",21902,False,100.0,91.4,0.19,8.6,91.4,100.0,74.8,0.29,25.2,74.8
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2023 only",loss in 2022 and 2023,30724,False,100.0,90.3,0.18,9.7,90.3,100.0,72.0,0.26,28.0,72.0
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2023 only",margin above 6.25% in 2022 and 2023,109364,False,100.0,95.4,0.06,4.6,95.4,100.0,81.2,0.12,18.8,81.2
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2023 only",other,40454,False,100.0,94.7,0.11,5.3,94.7,100.0,71.6,0.21,28.4,71.6
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2023 only","profit 2022, loss 2023",27366,False,100.0,92.7,0.15,7.3,92.7,100.0,73.2,0.27,26.8,73.2
+"kept >=1 employee 2023-2024, no consulting CAEN, groups 2022-2023 only",all,229810,False,100.0,93.9,0.05,6.1,93.9,100.0,76.7,0.09,23.3,76.7

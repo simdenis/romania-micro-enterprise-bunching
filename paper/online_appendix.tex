@@ -1,0 +1,39 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{eurosym}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage[round]{natbib}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage{placeins}
+\usepackage{float}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\input{tables/numbers}
+\onehalfspacing
+
+\title{Online Appendix to ``Bunching at a Moving Threshold: Firm Responses to Romania's Micro-Enterprise Tax, 2014--2025''}
+\author{Denis Siminiuc}
+\newcommand{\draftdate}{November 2026}\date{\draftdate}
+\begin{document}
+\maketitle
+\FloatBarrier
+\renewcommand{\thetable}{OA.\arabic{table}}
+\noindent This online appendix holds six tables referred to in the paper: the origin of firms just below \euro{}500,000 in the notch year and in placebo years (Table~OA.1), the wide-band event study on bands of (\euro{}500,000, \euro{}1,000,000] against (\euro{}1,000,000, \euro{}2,000,000] (Table~OA.2), the count-based difference-in-bunching comparison extended to a window of $\pm$50 percent (Table~OA.3), the accounts-based first stage of the margin design, which the paper does not use for scaling (Table~OA.4), the reduced-form elasticities under two proxies for the bunching width (Table~OA.5), and margins around the \euro{}100,000 ceiling for 2016 status tested on 2015 revenue (Table~OA.6). Definitions follow the paper; the replication package produces all six from the same scripts.
+\FloatBarrier
+\input{tables/transition}
+\input{tables/eventstudy}
+\input{tables/countwide}
+\input{tables/firststage}
+\input{tables/elasticity}
+\input{tables/yearend2015}
+\end{document}

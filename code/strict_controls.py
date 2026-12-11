@@ -1,7 +1,7 @@
 """Re-estimate every notch with a stricter admissibility rule (no known notch within 35% instead of 25% of the matched location)."""
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
 rows = []
 for label, y, loc in TARGETS:
     q = quantile_of(y, loc)

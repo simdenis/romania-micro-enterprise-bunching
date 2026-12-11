@@ -9,10 +9,10 @@ E. DiB within three lagged-margin groups: gain (t-1 margin > break-even), low po
 """
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
 pd.set_option("display.width", 260)
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "tax"]).drop_duplicates(["year", "cui"])
-reg = pd.read_parquet(f"{ROOT}/data/panel/regime_inferred.parquet")[["year", "cui", "regime"]]
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "tax"]).drop_duplicates(["year", "cui"])
+reg = pd.read_parquet(f"{ROOT}/data/regime_inferred.parquet")[["year", "cui", "regime"]]
 pp = pp.merge(reg, on=["year", "cui"], how="left"); pp["micro"] = pp.regime.isin(["micro", "micro_loss"]); pp["margin"] = (pp.pretax / pp.revenue).clip(-1, 1)
 pp = pp[pp.revenue > 0].copy(); N = {y: len(rev[y]) for y in rev}
 def controls_for(y, q): return [c for c in range(2014, 2026) if c != y and all(abs(n / value_at(c, q) - 1) > 0.25 for n in notches(c))]
@@ -104,6 +104,6 @@ for label, y, loc in [(l, y, loc) for l, y, loc in TARGETS if "micro" in l and y
         arr = {c: np.sort(pl[(pl.year == c) & cond(pl)].revenue.values) for c in [y] + ctr}
         qg = np.searchsorted(arr[y], loc) / len(arr[y]); ct = hist_arr(arr[y], loc); st = ct / ct.sum()
         ccs = [hist_arr(arr[c], arr[c][min(int(qg * len(arr[c])), len(arr[c]) - 1)]) for c in ctr]; sc = np.mean([cc / cc.sum() for cc in ccs], axis=0)
-        b = (st[15:20] - sc[15:20]).sum() / sc[15:20].mean(); exc = (st[15:20] - sc[15:20]).sum() * ct.sum(); se = bootstrap(ct, ccs, 0.01, 0.05, 0.20, reps=200)
-        rows.append(dict(notch=label, cut_pct=round(100 * cut, 2), group=g, firms_in_window=int(ct.sum()), b=round(b, 2), se=round(se, 2), excess_firms=int(round(exc)), excess_pct_of_window=round(100 * exc / ct.sum(), 1), group_share_of_year=round(100 * len(arr[y]) / len(pl[pl.year == y]), 1)))
+        b = (st[15:20] - sc[15:20]).sum() / sc[15:20].mean(); exc = (st[15:20] - sc[15:20]).sum() * ct.sum(); se = bootstrap(ct, ccs, 0.01, 0.05, 0.20, reps=2000)
+        rows.append(dict(notch=label, cut_pct=round(100 * cut, 2), group=g, firms_in_window=int(ct.sum()), b=round(b, 2), se=round(se, 3), excess_firms=int(round(exc)), excess_pct_of_window=round(100 * exc / ct.sum(), 1), group_share_of_year=round(100 * len(arr[y]) / len(pl[pl.year == y]), 1)))
 E = pd.DataFrame(rows); print("\nE. DiB within three lagged-margin groups:\n" + E.to_string(index=False)); E.to_csv(f"{OUT}/rev9_dib_by_margin3.csv", index=False)

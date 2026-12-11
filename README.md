@@ -13,7 +13,7 @@ figure in the paper, and the legal timeline with Monitorul Oficial references.
 | `code/` | All analysis scripts (Python). `build_panel.py` builds the panel from the raw statement files; `bunching_check.py`, `diff_in_bunching.py`, `checks_round*.py`, `revision*_checks.py` produce every number in the paper; `make_tables.py` writes the LaTeX tables from `outputs/`. |
 | `data/` | The harmonised panel and linkage tables (Parquet), the BNR year-end EUR/RON rates, and a manifest of the source files with their data.gov.ro URLs and upload dates. Parquet files are hosted on Zenodo (https://doi.org/10.5281/zenodo.22863290) because of their size; the manifest and rates are in the repository. |
 | `outputs/` | Every CSV and PNG behind the tables and figures. |
-| `paper/` | `main.tex`, `main.pdf`, the generated tables, figures, and `legal_timeline.md`. |
+| `paper/` | `main.tex`, `main.pdf`, the online appendix (`online_appendix.tex`, `.pdf`), the draft companion note on the employee condition, the VAT threshold and splitting (`note_size_rules/note.tex`, `.pdf`, which reads tables and figures from the parent folder), the generated tables and `numbers.tex` macros, figures, and `legal_timeline.md`. |
 
 ## Data sources (all public, data.gov.ro)
 
@@ -59,13 +59,25 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python code/checks_round2.py && .venv/bin/python code/checks_round3.py && .venv/bin/python code/checks_round4.py
 .venv/bin/python code/revision_checks.py && .venv/bin/python code/revision2_checks.py && .venv/bin/python code/revision3_checks.py
 .venv/bin/python code/revision4_checks.py && .venv/bin/python code/revision5_checks.py && .venv/bin/python code/revision6_checks.py
-.venv/bin/python code/revision7_checks.py && .venv/bin/python code/revision7b_checks.py && .venv/bin/python code/revision8_checks.py && .venv/bin/python code/revision9_checks.py
+.venv/bin/python code/revision7_checks.py && .venv/bin/python code/revision7b_checks.py && .venv/bin/python code/revision8_checks.py && .venv/bin/python code/revision9_checks.py && .venv/bin/python code/revision10_checks.py && .venv/bin/python code/revision11_checks.py
 .venv/bin/python code/splitting_test.py
 .venv/bin/python code/make_tables.py && cd paper && tectonic -X compile main.tex
 ```
 
 Scripts that expect the raw files (`build_panel.py`, `build_onrc_links.py`, `build_onrc_links_anaf.py`, `build_onrc_links_v2.py`)
 are included for transparency; the panel they produce is the one distributed.
+
+The scripts in `code/` read the Parquet files from `data/` and import the shared estimator from `code/diff_in_bunching.py`.
+Two sections need the ANAF registry files, which are not redistributed: part C of `revision8_checks.py` and part A of
+`revision9_checks.py` (the registry-based first stage and fiscal table); everything else runs from the distributed data.
+`revision10_checks.py` is the admissibility-distance sweep (Appendix Table `tab:sweep`). `revision11_checks.py` gives the legal-eligibility first stage, the attrition checks and Lee bounds of the margin design, the decomposition of the surplus below each notch by the firms' prior-year position, and the 2015 year-end spike by headcount.
+`make_tables.py` writes each table once, named by content, and `paper/tables/numbers.tex`, a file of `\newcommand` macros for the figures quoted in the text so that prose and tables cannot drift apart.
+
+An independent re-implementation of the estimator and of every numerical claim, written without reference to these
+scripts, is in `audit/` of the working repository (`audit/REPORT.md`); all tested numbers reproduced.
+
+`PIPELINE.md` maps every table to the CSV files it is built from and the script that produces each CSV; the `Makefile` runs the
+pipeline in order (`make all`, or `make tables` and `make paper` from existing outputs).
 
 ## Legal timeline
 

@@ -8,9 +8,9 @@ C. The EUR 60k rate boundary in 2025, when VAT moved to 395k lei: histogram of 2
 """
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "turnover"])
-reg = pd.read_parquet(f"{ROOT}/data/panel/regime_inferred.parquet")[["year", "cui", "regime"]]
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "turnover"])
+reg = pd.read_parquet(f"{ROOT}/data/regime_inferred.parquet")[["year", "cui", "regime"]]
 pp = pp.merge(reg, on=["year", "cui"], how="left"); pp["micro"] = pp.regime.isin(["micro", "micro_loss"])
 pp["margin"] = (pp.pretax / pp.revenue).clip(-1, 1); pp["rev_eur"] = pp.revenue / pp.year.map(lambda y: fx[y])
 rng = np.random.default_rng(5)

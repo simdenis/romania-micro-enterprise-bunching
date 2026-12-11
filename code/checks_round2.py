@@ -21,7 +21,7 @@ THRESHOLD = {2014: 65_000, 2015: 65_000, 2016: 100_000, 2017: 500_000, 2018: 1_0
              2020: 1_000_000, 2021: 1_000_000, 2022: 1_000_000, 2023: 500_000, 2024: 500_000, 2025: 250_000}
 VAT_LEI = {y: (220_000 if y <= 2017 else 300_000) for y in range(2014, 2026)}
 fx = pd.read_csv(f"{ROOT}/data/bnr_eur_yearend.csv").set_index("year")["eur_ron"]
-p = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet",
+p = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet",
                     columns=["year", "cui", "turnover", "revenue", "employees", "tax", "pretax"])
 rng = np.random.default_rng(7)
 
@@ -178,7 +178,7 @@ print("\nE. Employees among firms with revenue < €500k (% of firms):")
 print(emp.round(1).to_string())
 emp.round(2).to_csv(f"{OUT}/employee_margin.csv")
 # same, restricted to firms that were micro (tax-inferred) in the year
-reg = pd.read_parquet(f"{ROOT}/data/panel/regime_inferred.parquet")
+reg = pd.read_parquet(f"{ROOT}/data/regime_inferred.parquet")
 d2 = d.merge(reg[["year", "cui", "regime"]], on=["year", "cui"])
 d2 = d2[d2.regime.isin(["micro", "micro_loss"])]
 emp2 = pd.crosstab(d2["year"], d2["emp_bin"], normalize="index") * 100

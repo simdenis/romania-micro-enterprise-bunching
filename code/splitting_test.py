@@ -13,7 +13,7 @@ with 2019 and 2020 as placebo cohorts.
 Caveat: administrators are as of the Sept-2026 snapshot (current, not historical); shareholders are not in the open data.
 """
 import os, numpy as np, pandas as pd
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"; PAN = f"{ROOT}/data/panel"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"; PAN = f"{ROOT}/data"
 fx = pd.read_csv(f"{ROOT}/data/bnr_eur_yearend.csv").set_index("year")["eur_ron"]
 MICRO = {2014: 65e3, 2015: 65e3, 2016: 100e3, 2017: 500e3, 2018: 1e6, 2019: 1e6, 2020: 1e6, 2021: 1e6, 2022: 1e6, 2023: 500e3, 2024: 500e3, 2025: 250e3}
 

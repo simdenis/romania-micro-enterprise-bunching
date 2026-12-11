@@ -8,7 +8,7 @@ F. Regime cross-check on the full sample.
 Outputs to outputs/rev_*.csv."""
 import os, itertools, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]
 exec(compile(src, "dib", "exec"))                      # loads p, rev, fx, MICRO, notches(), quantile_of, value_at, estimate, rel_hist
 rng = np.random.default_rng(3)
 
@@ -38,7 +38,7 @@ B = pd.DataFrame(rows); B.to_csv(f"{OUT}/rev_2025_yearend_location.csv", index=F
 print(f"\nB. 2025 year-end notch candidates (2% region, 0.5% bins):\n{B.to_string(index=False)}\n   1,000-lei modal bin in 480-520k: {peak:,}-{peak+1000:,} lei ({c1k.max()} firms); 100k x end-2024 = {100e3*fx[2024]:,.0f}")
 
 # ---------- C. 2023 transition with 2021 placebo ----------
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "employees"]).drop_duplicates(["year", "cui"])
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "employees"]).drop_duplicates(["year", "cui"])
 def origin(y, loc_prev_rate):
     cur = pp[pp.year == y].set_index("cui").revenue / fx[y - 1]; prev = pp[pp.year == y - 1].set_index("cui").revenue / fx[y - 2]
     L = loc_prev_rate
@@ -60,9 +60,9 @@ D = pd.DataFrame(rows); D.to_csv(f"{OUT}/rev_margins.csv", index=False)
 print("\nD. Pre-tax profit margin by position (median):\n" + D.pivot(index="year", columns="group", values="median_margin").to_string())
 
 # ---------- E. age-standardised splitting ----------
-firms = pd.read_parquet(f"{ROOT}/data/panel/onrc_firms.parquet", columns=["cui", "reg_date"]); age = firms.set_index("cui").reg_date
+firms = pd.read_parquet(f"{ROOT}/data/onrc_firms.parquet", columns=["cui", "reg_date"]); age = firms.set_index("cui").reg_date
 A2 = pd.read_csv(f"{OUT}/splitting_by_position.csv")     # group shares only; need firm-level flags -> recompute quickly from splitting_test internals
-exec(open(f"{ROOT}/scripts/splitting_test.py").read().split("rows = []")[0])     # loads p (SRL panel), sib, asib, flag_window
+exec(open(f"{ROOT}/code/splitting_test.py").read().split("rows = []")[0])     # loads p (SRL panel), sib, asib, flag_window
 rows = []
 for y in range(2018, 2024):
     d = p[p.year == y].copy(); d["sib_new"] = d.cui.isin(flag_window(sib, y)); d["addr_new"] = d.cui.isin(flag_window(asib, y))

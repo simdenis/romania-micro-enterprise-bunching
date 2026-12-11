@@ -1,7 +1,7 @@
 """Clustered (by firm) z-statistics for the three sibling measures, bunchers vs just-above, pooled 2018-2023 and 2015-2017."""
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-exec(open(f"{ROOT}/scripts/splitting_test.py").read().split("rows = []")[0])
+exec(open(f"{ROOT}/code/splitting_test.py").read().split("rows = []")[0])
 recs = []
 for y in range(2015, 2024):
     d = p[p.year == y].copy(); d["n_sib"] = d.cui.map(n_sib).fillna(0)

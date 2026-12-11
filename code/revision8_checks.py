@@ -11,10 +11,10 @@ H. The 2015 year-end notch (EUR 100k for 2016 status at the end-2015 rate): 2,00
 """
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
 pd.set_option("display.width", 260)
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "tax", "caen"]).drop_duplicates(["year", "cui"])
-reg = pd.read_parquet(f"{ROOT}/data/panel/regime_inferred.parquet")[["year", "cui", "regime"]]
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax", "tax", "caen"]).drop_duplicates(["year", "cui"])
+reg = pd.read_parquet(f"{ROOT}/data/regime_inferred.parquet")[["year", "cui", "regime"]]
 pp = pp.merge(reg, on=["year", "cui"], how="left"); pp["micro"] = pp.regime.isin(["micro", "micro_loss"]); pp["margin"] = (pp.pretax / pp.revenue).clip(-1, 1)
 pp = pp[pp.revenue > 0].copy()
 lag = pp[["year", "cui", "margin", "micro", "revenue"]].rename(columns={"margin": "margin_lag", "micro": "micro_lag", "revenue": "revenue_lag"}); lag["year"] = lag.year + 1

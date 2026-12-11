@@ -2,7 +2,7 @@
 Registration code = JUDET_COMERT/NR_COMERT/AN_COMERT. Incorporation date is approximated as year AN_COMERT and a month
 from the rank of NR_COMERT within (county, year) (numbers are sequential within a county-year)."""
 import os, hashlib, numpy as np, pandas as pd
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/data/panel"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/data"
 cols = ["COD_FISCAL", "DENUMIRE", "TIP_CONTRIB", "LOCALITATE", "STRADA", "NR", "JUDET_COMERT", "NR_COMERT", "AN_COMERT", "JUDET", "AP", "DATA_RADIERE"]
 a = pd.read_csv(f"{ROOT}/data/raw/anaf/anaf2024/date_identificare_platitori_2024.csv", sep="|", encoding="utf-8-sig", dtype=str,
                 usecols=cols, quoting=3, on_bad_lines="skip", index_col=False, engine="c")
@@ -29,5 +29,5 @@ link.to_parquet(f"{OUT}/onrc_person_firm.parquet", index=False)
 print(f"ANAF PJ with registration code: {len(firms):,} (SRL {(firms.FORMA_JURIDICA=='SRL').sum():,}); admin rows: {len(adm):,}, matched to a CUI: {len(link):,} "
       f"({100*len(link)/len(adm):.1f}%); firms with >=1 admin: {link.cui.nunique():,}")
 print("registrations by year (approx):", firms.reg_date.dt.year.value_counts().sort_index().loc[2018:2024].to_dict())
-p = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui"])
+p = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui"])
 fc = set(firms.cui); s23 = p.loc[p.year == 2023, "cui"]; print(f"2023 statement filers matched to a firm record: {100*s23.isin(fc).mean():.1f}%")

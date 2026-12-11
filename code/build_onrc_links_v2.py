@@ -3,7 +3,7 @@ extra digit. For each ANAF old code the ten candidates are checked against the s
 Also assigns every ONRC code an approximate registration date (year from the code, month from the rank of the sequence
 number within county-year), so sibling firms not in ANAF (registered after June 2024) can still be dated."""
 import os, hashlib, numpy as np, pandas as pd
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/data/panel"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/data"
 adm = pd.read_parquet(f"{OUT}/onrc_admins.parquet"); firms = pd.read_parquet(f"{OUT}/onrc_firms.parquet")
 st = pd.read_csv(f"{ROOT}/data/raw/onrc/02.09.2026/OD_STARE_FIRMA.CSV", sep="^", encoding="utf-8-sig", dtype=str, quoting=3, on_bad_lines="skip", index_col=False)
 st.columns = [c.strip() for c in st.columns]
@@ -35,6 +35,6 @@ link = link.merge(parsed[["code", "reg_date_code"]], on="code", how="left").merg
 link["reg_date"] = link.reg_date.fillna(link.reg_date_code)
 link = link[["person_id", "code", "cui", "reg_date"]].drop_duplicates(["person_id", "code"])
 link.to_parquet(f"{OUT}/onrc_person_firm.parquet", index=False)
-p = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui"]); lc = set(link.cui.dropna())
+p = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui"]); lc = set(link.cui.dropna())
 print(f"person-firm rows: {len(link):,}; with CUI: {link.cui.notna().mean()*100:.1f}%; statement filers with >=1 linked administrator:",
       p.groupby("year").cui.apply(lambda s: round(100 * s.isin(lc).mean(), 1)).loc[[2019, 2022, 2023, 2024, 2025]].to_dict())

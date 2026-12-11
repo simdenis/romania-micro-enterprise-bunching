@@ -2,8 +2,8 @@
 (invariant to bin width), as a count and as % of firms in the +/-20% window, for regions of 3, 5 and 8% of the threshold."""
 import importlib.util, os, sys, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-spec = importlib.util.spec_from_file_location("dib", f"{ROOT}/scripts/diff_in_bunching.py")
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]      # reuse data + functions only
+spec = importlib.util.spec_from_file_location("dib", f"{ROOT}/code/diff_in_bunching.py")
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]      # reuse data + functions only
 exec(compile(src, "dib", "exec"))
 rows = []
 for label, y, loc in TARGETS:

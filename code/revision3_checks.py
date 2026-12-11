@@ -2,8 +2,8 @@
 reported even where the assumptions fail; (C) sole-shareholder naming check in the trade register."""
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax"])
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "pretax"])
 rng = np.random.default_rng(21)
 def controls_for(y, q): return [c for c in range(2014, 2026) if c != y and all(abs(n / value_at(c, q) - 1) > 0.25 for n in notches(c))]
 
@@ -25,10 +25,11 @@ A = pd.DataFrame(rows); pd.set_option("display.width", 250); print("A. Year-bloc
 # (Saez approximation, excess mass = counterfactual density x dz*). Then e = (dz*/z*)^2 / (2 dt/(1 - t)).
 # dt for this notch = 0.16 x margin - tau (profit tax on the margin minus the revenue tax), evaluated at (i) the median
 # reported margin of bunchers and (ii) a fixed 20% margin. Where dt <= 0 the notch is not a tax increase and e is undefined.
-RATE = {2014: .03, 2015: .03, 2016: .03, 2017: .01, 2018: .01, 2019: .01, 2020: .01, 2021: .01, 2022: .01, 2023: .01, 2024: .03, 2025: .03}
+RATE = {2014: .03, 2015: .03, 2016: .01, 2017: .01, 2018: .01, 2019: .01, 2020: .01, 2021: .01, 2022: .01, 2023: .01, 2024: .03, 2025: .03}
 qt = pd.read_csv(f"{OUT}/rev2_quantities.csv"); rows = []
 for _, r in qt.iterrows():
     y = int(r.year); tau = RATE[y]; dz_b = r.b / 100.0          # b with 1% bins -> dz*/z* (share)
+    if 'next-year' in r.notch or 'announced' in r.notch: tau = {2015: .01, 2022: .01, 2025: .01}[y]   # year-end notches: the rate of the following year (2016: headcount-dependent, median buncher 1%; 2023: 1%; 2026: flat 1%, OUG 89/2025)
     dz_hole = r.hole_width_pct / 100.0 if r.hole_width_pct == r.hole_width_pct else np.nan
     for margin_lab, margin in [("median buncher margin", r.median_margin_bunchers), ("margin 20%", 0.20)]:
         dt = 0.16 * margin - tau

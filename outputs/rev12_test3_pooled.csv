@@ -1,0 +1,6 @@
+subgroup,notches,firms_in_window,excess_firms,excess_pct_of_window,b_weighted,b_weighted_se,notches_b_larger_than_complement
+all loss firms,8,19873,509,2.56,1.016,0.11,
+headcount t-1: 0-1,8,4920,178,3.62,1.409,0.223,8.0
+headcount t-1: 2+,8,14953,318,2.13,0.847,0.124,0.0
+assets t-1: below window median,8,9935,266,2.68,1.045,0.155,4.0
+assets t-1: above window median,8,9938,242,2.44,0.953,0.153,4.0

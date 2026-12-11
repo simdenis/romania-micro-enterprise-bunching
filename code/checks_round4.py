@@ -3,8 +3,8 @@
 import os, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
 fx = pd.read_csv(f"{ROOT}/data/bnr_eur_yearend.csv").set_index("year")["eur_ron"]
-p = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "turnover", "revenue", "employees"])
-reg = pd.read_parquet(f"{ROOT}/data/panel/regime_inferred.parquet")
+p = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "turnover", "revenue", "employees"])
+reg = pd.read_parquet(f"{ROOT}/data/regime_inferred.parquet")
 
 # (1) sub-notch
 fig, axes = plt.subplots(2, 2, figsize=(15, 8), sharex=True); bw = 1_000; res = []

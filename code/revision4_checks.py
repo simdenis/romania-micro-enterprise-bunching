@@ -9,9 +9,9 @@ C. Sector heterogeneity of the DiB excess, by CAEN section, for the 2021, 2023 a
 """
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "caen", "revenue", "costs", "pretax", "employees"])
-reg = pd.read_parquet(f"{ROOT}/data/panel/regime_inferred.parquet")[["year", "cui", "regime"]]
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "caen", "revenue", "costs", "pretax", "employees"])
+reg = pd.read_parquet(f"{ROOT}/data/regime_inferred.parquet")[["year", "cui", "regime"]]
 pp = pp.merge(reg, on=["year", "cui"], how="left"); pp["micro"] = pp.regime.isin(["micro", "micro_loss"])
 pp["margin"] = (pp.pretax / pp.revenue).clip(-1, 1); pp["rev_eur"] = pp.revenue / pp.year.map(lambda y: fx[y])   # end-of-same-year rate for year-end status tests
 
@@ -39,9 +39,9 @@ A = pd.concat([event(2017, 500e3, 1e6, list(range(2015, 2021)), "2018: (500k,1M]
 pd.set_option("display.width", 260); print("A. Event studies (balanced panels; margins = pre-tax profit / revenue):\n" + A.to_string(index=False)); A.to_csv(f"{OUT}/rev4_margin_event_study.csv", index=False)
 
 # ---------- B. combined-revenue bunching ----------
-link = pd.read_parquet(f"{ROOT}/data/panel/onrc_person_firm.parquet"); adm = pd.read_parquet(f"{ROOT}/data/panel/onrc_admins.parquet")
+link = pd.read_parquet(f"{ROOT}/data/onrc_person_firm.parquet"); adm = pd.read_parquet(f"{ROOT}/data/onrc_admins.parquet")
 link = link[link.person_id.isin(set(adm.loc[adm.has_birth, "person_id"]))].dropna(subset=["cui"])
-firms = pd.read_parquet(f"{ROOT}/data/panel/onrc_firms.parquet", columns=["cui", "FORMA_JURIDICA"]); srl = set(firms[firms.FORMA_JURIDICA.isin(["SRL", "SRL-D"])].cui)
+firms = pd.read_parquet(f"{ROOT}/data/onrc_firms.parquet", columns=["cui", "FORMA_JURIDICA"]); srl = set(firms[firms.FORMA_JURIDICA.isin(["SRL", "SRL-D"])].cui)
 link = link[link.cui.isin(srl)]
 npf = link.groupby("person_id").cui.nunique(); multi = set(npf[(npf >= 2) & (npf <= 5)].index); link_m = link[link.person_id.isin(multi)]
 grp = {}

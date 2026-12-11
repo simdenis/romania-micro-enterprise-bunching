@@ -1,0 +1,13 @@
+sample,snapshot,loss_group,n_loss,micro_loss_pct,profitable_group,n_profitable,micro_profitable_pct,differential_exit_pp,se
+all firms,Aug 2023,persistent loss (2022-2024),26665,81.8,high (>6.25%),170585,89.1,7.3,0.25
+all firms,Jun 2024,persistent loss (2022-2024),26665,62.0,high (>6.25%),170585,73.0,11.0,0.3
+"all firms, groups 2022-2023 only",Aug 2023,loss in 2022 and 2023,45219,78.6,margin above 6.25% in 2022 and 2023,138750,90.5,11.9,0.21
+"all firms, groups 2022-2023 only",Jun 2024,loss in 2022 and 2023,45219,56.6,margin above 6.25% in 2022 and 2023,138750,74.8,18.2,0.26
+active 2024-2025,Aug 2023,persistent loss (2022-2024),22306,83.2,high (>6.25%),148988,90.6,7.4,0.25
+active 2024-2025,Jun 2024,persistent loss (2022-2024),22306,65.0,high (>6.25%),148988,76.7,11.7,0.35
+"active 2024-2025, groups 2022-2023 only",Aug 2023,loss in 2022 and 2023,33324,83.0,margin above 6.25% in 2022 and 2023,122196,91.6,8.6,0.22
+"active 2024-2025, groups 2022-2023 only",Jun 2024,loss in 2022 and 2023,33324,64.3,margin above 6.25% in 2022 and 2023,122196,78.2,13.9,0.3
+"kept employee, no consulting",Aug 2023,persistent loss (2022-2024),21245,90.2,high (>6.25%),133499,95.0,4.8,0.21
+"kept employee, no consulting",Jun 2024,persistent loss (2022-2024),21245,71.8,high (>6.25%),133499,80.3,8.5,0.33
+"kept employee, no consulting, groups 2022-2023 only",Aug 2023,loss in 2022 and 2023,30724,90.3,margin above 6.25% in 2022 and 2023,109364,95.4,5.1,0.19
+"kept employee, no consulting, groups 2022-2023 only",Jun 2024,loss in 2022 and 2023,30724,72.0,margin above 6.25% in 2022 and 2023,109364,81.2,9.2,0.29

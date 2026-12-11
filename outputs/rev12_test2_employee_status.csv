@@ -1,0 +1,13 @@
+group,snapshot,status,n,small_cell,zero_employees_2023_pct,zero_employees_2024_pct,no_2024_statement_pct,median_employees_2023,consulting_caen_pct
+persistent loss (2022-2024),Aug 2023,stayed (micro flag),21807,False,2.0,7.9,0.0,1.0,3.5
+persistent loss (2022-2024),Aug 2023,"left (registered, no micro flag)",4858,False,33.6,49.7,0.0,1.0,7.6
+persistent loss (2022-2024),Jun 2024,stayed (micro flag),16524,False,1.9,3.2,0.0,1.0,3.3
+persistent loss (2022-2024),Jun 2024,"left (registered, no micro flag)",10141,False,17.5,35.5,0.0,1.0,5.7
+loss in 2022 and 2023,Aug 2023,stayed (micro flag),35522,False,2.5,7.6,10.2,1.0,3.8
+loss in 2022 and 2023,Aug 2023,"left (registered, no micro flag)",9696,False,36.8,37.3,26.2,1.0,7.0
+loss in 2022 and 2023,Jun 2024,stayed (micro flag),25606,False,2.1,2.9,6.2,2.0,3.7
+loss in 2022 and 2023,Jun 2024,"left (registered, no micro flag)",19191,False,19.8,29.0,21.7,1.0,5.6
+high (>6.25%),Aug 2023,stayed (micro flag),152055,False,1.4,3.3,4.0,1.0,9.1
+high (>6.25%),Aug 2023,"left (registered, no micro flag)",18527,False,32.4,34.0,13.2,1.0,17.8
+high (>6.25%),Jun 2024,stayed (micro flag),124570,False,1.4,1.7,2.1,1.0,9.6
+high (>6.25%),Jun 2024,"left (registered, no micro flag)",45361,False,14.1,20.4,11.5,1.0,11.5

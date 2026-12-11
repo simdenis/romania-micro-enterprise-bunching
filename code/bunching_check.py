@@ -25,7 +25,7 @@ SECOND_NOTCH = {2023: 60_000, 2024: 60_000, 2025: 60_000}  # 1% vs 3% rate bound
 
 fx = pd.read_csv(f"{ROOT}/data/bnr_eur_yearend.csv").set_index("year")["eur_ron"]
 
-p = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet",
+p = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet",
                     columns=["year", "form", "cui", "caen", "turnover", "revenue", "employees", "pretax", "net", "tax"])
 
 # ---------- 1. regime inference ----------
@@ -110,5 +110,5 @@ st = pd.DataFrame(stats)
 print("\nExcess mass below threshold (b = excess firms in 3 bins below / counterfactual bin count):")
 print(st.to_string(index=False))
 st.to_csv(f"{OUT}/bunching_stats.csv", index=False)
-p[["year", "cui", "regime", "rate_rev", "rate_prof"]].to_parquet(f"{ROOT}/data/panel/regime_inferred.parquet", index=False)
+p[["year", "cui", "regime", "rate_rev", "rate_prof"]].to_parquet(f"{ROOT}/data/regime_inferred.parquet", index=False)
 print("\nsaved", f"{OUT}/bunching_panels.png")

@@ -4,7 +4,7 @@ person -> firms table and a firm-level table with: number of firms the administr
 Personal identifiers are kept only in data/panel/ (never in outputs/); the person key is hashed."""
 import os, sys, hashlib, pandas as pd, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SNAP = f"{ROOT}/data/raw/onrc/02.09.2026"; OUT = f"{ROOT}/data/panel"
+SNAP = f"{ROOT}/data/raw/onrc/02.09.2026"; OUT = f"{ROOT}/data"
 stage = sys.argv[1] if len(sys.argv) > 1 else "1"
 
 if stage == "1":
@@ -42,5 +42,5 @@ if stage == "2":
     print(f"firms: {len(firms):,} (SRL: {(firms.FORMA_JURIDICA=='SRL').sum():,}); person-firm links: {len(link):,}; firms with >=1 admin: {link.cui.nunique():,}")
     print("registration year counts:", firms.reg_date.dt.year.value_counts().sort_index().loc[2014:2026].to_dict())
     print("legal forms:", firms.FORMA_JURIDICA.value_counts().head(6).to_dict())
-    p = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui"]); lc = set(link.cui)
+    p = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui"]); lc = set(link.cui)
     print("statement filers with >=1 linked administrator:", p.groupby("year").cui.apply(lambda s: round(100 * s.isin(lc).mean(), 1)).loc[[2019, 2022, 2023, 2024, 2025]].to_dict())

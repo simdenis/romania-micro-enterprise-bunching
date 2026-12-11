@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = f"{ROOT}/data/raw/fin"
-OUT = f"{ROOT}/data/panel"
+OUT = f"{ROOT}/data"
 os.makedirs(OUT, exist_ok=True)
 
 # Standard 20-indicator layout used from 2015 on (and by 2014 UU-2019 re-issue). Names per the .csv dictionaries.

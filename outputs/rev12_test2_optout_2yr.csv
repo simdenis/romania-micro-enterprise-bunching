@@ -1,0 +1,7 @@
+sample,group,n,small_cell,in_registry_Aug 2023_pct,micro_Aug 2023_pct,micro_Aug 2023_se,profit_Aug 2023_pct,micro_Aug 2023_among_registered_pct,in_registry_Jun 2024_pct,micro_Jun 2024_pct,micro_Jun 2024_se,profit_Jun 2024_pct,micro_Jun 2024_among_registered_pct
+"baseline, groups on 2022-2023 only","loss 2022, profit 2023",29473,False,100.0,80.6,0.24,19.4,80.6,99.4,62.9,0.28,36.5,63.3
+"baseline, groups on 2022-2023 only",loss in 2022 and 2023,45219,False,100.0,78.6,0.19,21.4,78.6,99.1,56.6,0.23,42.4,57.2
+"baseline, groups on 2022-2023 only",margin above 6.25% in 2022 and 2023,138750,False,100.0,90.5,0.08,9.5,90.5,99.6,74.8,0.12,24.8,75.1
+"baseline, groups on 2022-2023 only",other,47104,False,100.0,90.8,0.13,9.2,90.8,99.8,66.9,0.22,32.9,67.0
+"baseline, groups on 2022-2023 only","profit 2022, loss 2023",39529,False,100.0,82.9,0.18,17.1,82.9,99.0,59.2,0.24,39.8,59.8
+"baseline, groups on 2022-2023 only",all,300075,False,100.0,86.8,0.06,13.2,86.8,99.5,67.6,0.08,31.9,68.0

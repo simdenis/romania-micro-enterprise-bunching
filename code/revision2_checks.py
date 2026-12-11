@@ -12,10 +12,10 @@ G. VAT 2025 at 395,000 lei (polynomial) for the table.
 """
 import os, itertools, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]
 exec(compile(src, "dib", "exec"))
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "caen", "revenue", "pretax", "turnover"])
-RATE = {2014: .03, 2015: .03, 2016: .03, 2017: .01, 2018: .01, 2019: .01, 2020: .01, 2021: .01, 2022: .01, 2023: .01, 2024: .03, 2025: .03}  # rate a buncher pays (3% no-employee 2014-16; 1% typical 2017-23; 3% above 60k 2024-25)
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "caen", "revenue", "pretax", "turnover"])
+RATE = {2014: .03, 2015: .03, 2016: .01, 2017: .01, 2018: .01, 2019: .01, 2020: .01, 2021: .01, 2022: .01, 2023: .01, 2024: .03, 2025: .03}  # rate a buncher pays (3% in 2014-15; 1% in 2016, when the rate depended on headcount and the median buncher paid 1%; 1% typical 2017-23; 3% above 60k 2024-25)
 N = {y: len(rev[y]) for y in rev}
 
 def controls_for(y, q, years=range(2014, 2026)):
@@ -80,7 +80,7 @@ for name, sel in [("all", d23), ("excluding CAEN 55-56", d23[~horeca]), ("CAEN 5
     print(f"   2023 {name}: firms in window {int(ct_h.sum()):,}, b = {(st_h[15:20] - sc_h[15:20]).sum() / sc_h[15:20].mean():.2f}")
 
 # ---------- D. 2023 decomposition ----------
-firms = pd.read_parquet(f"{ROOT}/data/panel/onrc_firms.parquet", columns=["cui", "reg_date"]).set_index("cui").reg_date
+firms = pd.read_parquet(f"{ROOT}/data/onrc_firms.parquet", columns=["cui", "reg_date"]).set_index("cui").reg_date
 first = pp[pp.revenue > 0].groupby("cui").year.min()
 for y, loc in [(2023, 500e3 * fx[2022]), (2021, 1e6 * fx[2020]), (2024, 500e3 * fx[2023])]:
     d = pp[(pp.year == y) & (pp.revenue > 0)].copy(); d["rel"] = d.revenue / loc - 1
@@ -117,8 +117,8 @@ print(f"\nG. VAT 2025: b at 395,000 lei = {b395:.2f} (n={n395:,}); 2024 placebo 
 pd.DataFrame([dict(year=2025, vat_threshold_lei=395_000, firms_in_window=n395, excess_mass_b=round(b395, 2)), dict(year=2024, vat_threshold_lei=395_000, firms_in_window=n395p, excess_mass_b=round(b395p, 2))]).to_csv(f"{OUT}/rev2_vat_395k.csv", index=False)
 
 # ---------- F. splitting: clustered z, no-birthdate exclusion, single-admin share ----------
-exec(open(f"{ROOT}/scripts/splitting_test.py").read().split("rows = []")[0])
-adm = pd.read_parquet(f"{ROOT}/data/panel/onrc_admins.parquet"); nb_persons = set(adm.loc[~adm.has_birth, "person_id"])
+exec(open(f"{ROOT}/code/splitting_test.py").read().split("rows = []")[0])
+adm = pd.read_parquet(f"{ROOT}/data/onrc_admins.parquet"); nb_persons = set(adm.loc[~adm.has_birth, "person_id"])
 link_nb = link[~link.person_id.isin(nb_persons)]
 pf2 = link_nb[["person_id", "code", "cui", "reg_date"]].dropna(subset=["reg_date"]).copy(); pf2["pid"] = pd.factorize(pf2.person_id)[0]; pf2["fid"] = pd.factorize(pf2.code)[0]
 npp2 = pf2.groupby("pid").fid.transform("size"); pf2 = pf2[(npp2 >= 2) & (npp2 <= 50)][["pid", "fid", "cui", "reg_date"]]

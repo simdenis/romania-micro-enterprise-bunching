@@ -2,7 +2,7 @@
 transitions, and the 2015 year-end notch (EUR 100k for 2016 status, OUG 50/2015 of Oct 2015) as a notch in its own right."""
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{ROOT}/outputs"
-src = open(f"{ROOT}/scripts/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
+src = open(f"{ROOT}/code/diff_in_bunching.py").read().split("rows = []")[0]; exec(compile(src, "dib", "exec"))
 N = {y: len(rev[y]) for y in rev}
 def notches2(y):                    # add the 2015 year-end notch to the exclusion list
     n = notches(y)
@@ -40,7 +40,7 @@ P2.to_csv(f"{OUT}/rev7_placebo_clean.csv", index=False)
 loc15 = 100e3 * fx[2015]; q = quantile_of(2015, loc15); ctr = controls_for(2015, q); b15, m15, st, sc, ct, ccs = estimate(2015, loc15, ctr)
 print(f"2015 year-end EUR 100k notch (for 2016 status, at end-2015 rate {loc15:,.0f} lei): b = {b15:.2f}, m = {m15:.2f}, controls {ctr}, firms in window {int(ct.sum()):,}, excess firms {(st[15:20]-sc[15:20]).sum()*ct.sum():,.0f}")
 # conditional employee transitions (direct)
-pp = pd.read_parquet(f"{ROOT}/data/panel/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "employees"]).drop_duplicates(["year", "cui"])
+pp = pd.read_parquet(f"{ROOT}/data/statements_2014_2025.parquet", columns=["year", "cui", "revenue", "employees"]).drop_duplicates(["year", "cui"])
 pp["emp"] = pp.employees.fillna(0); pp["rev_eur"] = pp.revenue / pp.year.map(lambda y: fx[y - 1])
 w = pp.pivot(index="cui", columns="year", values=["emp", "rev_eur"]); rows = []
 for t in range(2019, 2025):
